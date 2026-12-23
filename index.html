@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Темп: тест скорости печати</title>
+<meta name="claude:search" content="Тест скорости печати на русском, английском или своём тексте: знаки и слова в минуту, точность, график темпа, трудные буквы и история. Крупный моноширинный текст, результат на ярком салатовом поле. Typing test, monkeytype.">
+<meta name="description" content="Тест скорости печати на русском и английском: точность, график темпа и трудные буквы.">
+<meta property="og:title" content="Темп: тест скорости печати">
+<meta property="og:description" content="Тест скорости печати на русском и английском: точность, график темпа и трудные буквы.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap"><header class="bar">Темп<div class="seg"><button type="button" data-set="unit" data-value="cpm">Знаки</button><button type="button" data-set="unit" data-value="wpm">Слова</button></div></header>
+<div class="opts"><div class="seg"><button type="button" data-set="lang" data-value="ru">Русский</button><button type="button" data-set="lang" data-value="en">English</button><button type="button" data-set="lang" data-value="own">Свой текст</button></div><div id="times"><div class="seg"><button type="button" data-set="time" data-value="15">15 с</button><button type="button" data-set="time" data-value="30">30 с</button><button type="button" data-set="time" data-value="60">1 мин</button><button type="button" data-set="time" data-value="120">2 мин</button></div></div><button type="button" class="btn" id="marks" aria-pressed="false">Знаки и заглавные</button></div>
+<main><h1 class="vh">Тест скорости печати</h1><div class="live"><b id="left">30</b><span id="now"></span></div>
+<div class="field"><div class="lines" aria-hidden="true"><div id="move"><div id="words"></div><i id="caret"></i></div></div><input id="type" aria-label="Печатайте текст с экрана" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="hint">Нажмите сюда и печатайте</div></div>
+<section id="result" aria-label="Результат" hidden><div class="score"></div><svg id="chart" role="img" aria-label="Скорость по секундам"></svg><p class="hard"></p><div class="acts"><button type="button" class="btn" id="again" data-icon="reset">Ещё раз</button><button type="button" class="btn line" id="train">Тренировать трудные буквы</button></div></section>
+<div class="foot"><button type="button" class="btn line" id="restart" data-icon="reset">Другие слова</button><p><kbd>Tab</kbd> во время набора начинает заново</p></div>
+<section class="past" hidden><h2>Прошлые попытки</h2><table><thead><tr><th>Скорость</th><th>Точность</th><th>Режим</th><th>Дата</th></tr></thead><tbody></tbody></table></section></main></div>
+<dialog id="own" aria-labelledby="ho"><div class="dh"><h2 id="ho">Свой текст</h2><button type="button" class="ib" data-close aria-label="Закрыть" data-icon="close"></button></div><textarea class="in" id="ownText" rows="9" placeholder="Вставьте абзац, стихотворение или код" aria-label="Текст"></textarea><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button type="button" class="btn main" id="ownSave">Печатать этот текст</button><button type="button" class="btn" id="ownFile">Открыть файл</button></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
